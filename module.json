@@ -1,0 +1,27 @@
+{
+    "name": "AI Chat",
+    "version": "1.38",
+    "description": "Conversational AI assistant for KWELIE — reads your books and, with writes enabled, posts entries and manages accounts, VAT, periods, users, the dashboard, and the Bank/Client/Receipt Scanner modules, each write behind a role-checked confirmation card. Optional image input (receipt reading + document-layout generation) and web search; local Ollama by default, OpenAI-compatible cloud optional. v1.32 (Phase 24 Step 4) adds full document-store awareness (list/get/attach/unassign/delete the core file-attachment store) + a receipt-vision read (read_receipt_image) so the AI can read a receipt, match it to an unreconciled bank line, reconcile it, and attach the receipt in one flow. v1.33 adds an optional 'Disable thinking' toggle (sends enable_thinking=false) for Qwen3-style thinking models served by exllamav3/tabbyAPI, which otherwise leak their chain-of-thought into the reply. v1.34 adds document input: the same paperclip now accepts PDF/text/CSV/JSON/XML files (alongside images) — PDFs with a text layer are read via pdftotext, scanned PDFs are rendered to page images for a vision model, and text files are injected verbatim; each attached file shows as a chip and links to an auth-gated preview/download. v1.35 adds the confirm-card summary for Bank v1.12's AI-only `import_bank_statement` action (line count + in/out totals from the frozen args) so the user sees the scale of a statement import before approving. v1.36 adds a first-class TabbyAPI / ExLlamaV3 provider (a local OpenAI-compatible server, e.g. a Qwen3 27B model on http://localhost:5000/v1 — no API key, thinking auto-disabled) + a Max-output-tokens cap + one automatic retry on a pre-transfer connection failure, and drops the PHP 8.5-deprecated curl_close() calls. v1.37 surfaces a live 'Compacting conversation…' note in the chat when the context manager runs a Tier-1 LLM summarization (so the user sees why a long turn pauses), bills that summarization call to the tenant's AI usage (compaction is no longer free — it prices from the serving provider and still routes to the free fallback when the quota is exhausted), and adds implicit-cache input pricing: the OpenAI-compatible client now reads usage.prompt_tokens_details.cached_tokens and the R-value bills cached input at the provider's cache price (0 = bill cached tokens at the regular input price). v1.38 adds a 'Compact' button (drawer + full page) that forces a Tier-1 compaction on demand — summarizing the conversation's oldest messages to free up context regardless of the token-budget threshold — billed to the owner's AI usage like any other message.",
+    "update": "https://kwelie.com/modules/aichat/",
+    "hooks": [
+        {
+            "hook_point": "REGISTER_MODULE_ACTIONS",
+            "file": "hooks/ai_actions.php",
+            "priority": 10
+        },
+        {
+            "hook_point": "REGISTER_DASHBOARD_WIDGETS",
+            "file": "hooks/dashboard_hooks.php"
+        },
+        {
+            "hook_point": "RENDER_FOOTER_SCRIPTS",
+            "file": "hooks/footer_scripts.php",
+            "priority": 1
+        },
+        {
+            "hook_point": "REGISTER_SETTINGS_TABS",
+            "file": "hooks/settings_tab.php",
+            "priority": 10
+        }
+    ]
+}
