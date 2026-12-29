@@ -125,7 +125,7 @@ $showToolSteps = $v('show_tool_steps', $cfg['show_tool_steps'] ?? '0') === '1';
                 </div>
                 <div>
                     <label for="token_budget">Token budget</label>
-                    <input type="number" name="token_budget" id="token_budget" class="form-control" value="<?php echo (int)$tokenBudget; ?>" min="1000" max="200000" style="width:120px;" title="Soft cap on the conversation context sent to the model. Auto-raised to the context window (num_ctx - 4096) when too small to hold the system prompt + history, so the AI keeps conversation context between turns.">
+                    <input type="number" name="token_budget" id="token_budget" class="form-control" value="<?php echo (int)$tokenBudget; ?>" min="1000" step="256" style="width:120px;" title="Soft cap on the conversation context sent to the model. Auto-raised to the context window (num_ctx - 4096) when too small to hold the system prompt + history, so the AI keeps conversation context between turns.">
                 </div>
                 <div>
                     <label for="compaction_threshold">Compact at (%)</label>
@@ -133,11 +133,11 @@ $showToolSteps = $v('show_tool_steps', $cfg['show_tool_steps'] ?? '0') === '1';
                 </div>
                 <div>
                     <label for="num_ctx">Context window</label>
-                    <input type="number" name="num_ctx" id="num_ctx" class="form-control" value="<?php echo (int)$numCtx; ?>" min="4096" max="262144" step="4096" style="width:120px;" title="The context window the server allocates per turn (Ollama num_ctx; for TabbyAPI/OpenAI it bounds the client-side token budget — the server's own window is set in its config).">
+                    <input type="number" name="num_ctx" id="num_ctx" class="form-control" value="<?php echo (int)$numCtx; ?>" min="4096" step="4096" style="width:120px;" title="The context window the server allocates per turn (Ollama num_ctx; for TabbyAPI/OpenAI it bounds the client-side token budget — the server's own window is set in its config).">
                 </div>
                 <div>
                     <label for="max_output_tokens">Max output tokens</label>
-                    <input type="number" name="max_output_tokens" id="max_output_tokens" class="form-control" value="<?php echo (int)$maxOutputTokens; ?>" min="0" max="131072" step="256" style="width:120px;" title="Hard cap on the model's reply length per turn (0 = no cap). Bounds runaway generation and saves tokens/time; raise it if a long answer gets cut off.">
+                    <input type="number" name="max_output_tokens" id="max_output_tokens" class="form-control" value="<?php echo (int)$maxOutputTokens; ?>" min="0" step="256" style="width:120px;" title="Hard cap on the model's reply length per turn (0 = no cap). Bounds runaway generation and saves tokens/time; raise it if a long answer gets cut off.">
                 </div>
             </div>
             <p style="color:var(--color-muted);font-size:12px;margin-top:4px;">

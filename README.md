@@ -6,7 +6,7 @@
 
 **Conversational AI assistant for KWELIE — reads your books, posts entries, and manages your accounts behind role-checked confirmations.**
 
-[![Version](https://img.shields.io/badge/version-1.38-blue.svg)](https://github.com/Kwelie-com/AIChat/tags)
+[![Version](https://img.shields.io/badge/version-1.39-blue.svg)](https://github.com/Kwelie-com/AIChat/tags)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](./LICENSE)
 [![Part of KWELIE](https://img.shields.io/badge/part%20of-KWELIE-0F5C46.svg)](https://github.com/Kwelie-com/accounting)
 

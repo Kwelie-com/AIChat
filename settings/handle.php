@@ -19,10 +19,10 @@ if (!function_exists('aichat_settings_handle')) {
         $maxTurns = max(1, min(30, (int)($post['max_turns'] ?? 8)));
         $rateLimit = max(0, min(200, (int)($post['rate_limit_per_min'] ?? 20)));
         $maxConcurrentTurns = max(0, min(10, (int)($post['max_concurrent_turns'] ?? 1)));
-        $tokenBudget = max(1000, min(200000, (int)($post['token_budget'] ?? 24000)));
+        $tokenBudget = max(1000, (int)($post['token_budget'] ?? 24000));
         $compactionThreshold = max(50, min(95, (int)($post['compaction_threshold'] ?? 75)));
-        $numCtx = max(4096, min(262144, (int)($post['num_ctx'] ?? 32768)));
-        $maxOutputTokens = max(0, min(131072, (int)($post['max_output_tokens'] ?? 0)));
+        $numCtx = max(4096, (int)($post['num_ctx'] ?? 32768));
+        $maxOutputTokens = max(0, (int)($post['max_output_tokens'] ?? 0));
         $writesEnabled = (($post['ai_writes_enabled'] ?? '0') === '1') ? '1' : '0';
         $planGate = (($post['plan_completion_gate'] ?? '0') === '1') ? '1' : '0';
         $planBatch = (($post['ai_plan_batch_confirm'] ?? '0') === '1') ? '1' : '0';
