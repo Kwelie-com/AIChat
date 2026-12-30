@@ -125,7 +125,7 @@ $showToolSteps = $v('show_tool_steps', $cfg['show_tool_steps'] ?? '0') === '1';
                 </div>
                 <div>
                     <label for="token_budget">Token budget</label>
-                    <input type="number" name="token_budget" id="token_budget" class="form-control" value="<?php echo (int)$tokenBudget; ?>" min="1000" step="256" style="width:120px;" title="Soft cap on the conversation context sent to the model. Auto-raised to the context window (num_ctx - 4096) when too small to hold the system prompt + history, so the AI keeps conversation context between turns.">
+                    <input type="number" name="token_budget" id="token_budget" class="form-control" value="<?php echo (int)$tokenBudget; ?>" min="1000" step="1" style="width:120px;" title="Soft cap on the conversation context sent to the model. Auto-raised to the context window (num_ctx - 4096) when too small to hold the system prompt + history, so the AI keeps conversation context between turns.">
                 </div>
                 <div>
                     <label for="compaction_threshold">Compact at (%)</label>
