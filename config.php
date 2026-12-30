@@ -14,7 +14,6 @@ return [
     'max_turns'           => 15,
     'rate_limit_per_min'  => 20,
     'max_concurrent_turns' => 1,
-    'token_budget'        => 24000,
     'compaction_threshold' => 75,
     'max_output_tokens'   => 0,
     'ai_writes_enabled'   => '0',

@@ -427,15 +427,7 @@ function ai_make_context_manager(PDO $pdo, int $conversationId, ?int $userId = n
 
 function ai_effective_token_budget(PDO $pdo, string $systemContext): int {
     $numCtx = (int)ai_setting($pdo, 'num_ctx', 32768);
-    $tokenBudget = (int)ai_setting($pdo, 'token_budget', 24000);
-    $outputReserve = 4096;
-    $minHistory = 2048;
-    $capacity = max(2048, $numCtx - $outputReserve);
-    $sysTokens = (int)ceil(max(1, strlen($systemContext)) / 3);
-    if ($tokenBudget > 0 && $tokenBudget < $sysTokens + $minHistory) {
-        return $capacity;
-    }
-    return min($tokenBudget > 0 ? $tokenBudget : $capacity, $capacity);
+    return max(2048, $numCtx - 4096);
 }
 
 function ai_conversation_token_estimate(PDO $pdo, int $userId, int $conversationId): int {

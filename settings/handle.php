@@ -19,7 +19,6 @@ if (!function_exists('aichat_settings_handle')) {
         $maxTurns = max(1, min(30, (int)($post['max_turns'] ?? 8)));
         $rateLimit = max(0, min(200, (int)($post['rate_limit_per_min'] ?? 20)));
         $maxConcurrentTurns = max(0, min(10, (int)($post['max_concurrent_turns'] ?? 1)));
-        $tokenBudget = max(1000, (int)($post['token_budget'] ?? 24000));
         $compactionThreshold = max(50, min(95, (int)($post['compaction_threshold'] ?? 75)));
         $numCtx = max(4096, (int)($post['num_ctx'] ?? 32768));
         $maxOutputTokens = max(0, (int)($post['max_output_tokens'] ?? 0));
@@ -47,7 +46,6 @@ if (!function_exists('aichat_settings_handle')) {
         ai_set_setting($pdo, 'max_turns', (string)$maxTurns);
         ai_set_setting($pdo, 'rate_limit_per_min', (string)$rateLimit);
         ai_set_setting($pdo, 'max_concurrent_turns', (string)$maxConcurrentTurns);
-        ai_set_setting($pdo, 'token_budget', (string)$tokenBudget);
         ai_set_setting($pdo, 'compaction_threshold', (string)$compactionThreshold);
         ai_set_setting($pdo, 'max_output_tokens', (string)$maxOutputTokens);
         ai_set_setting($pdo, 'ai_writes_enabled', $writesEnabled);

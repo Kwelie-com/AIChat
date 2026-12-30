@@ -17,7 +17,6 @@ $numCtx = (int)$v('num_ctx', $cfg['num_ctx'] ?? 32768);
 $maxTurns = (int)$v('max_turns', $cfg['max_turns'] ?? 8);
 $rateLimit = (int)$v('rate_limit_per_min', $cfg['rate_limit_per_min'] ?? 20);
 $maxConcurrentTurns = (int)$v('max_concurrent_turns', $cfg['max_concurrent_turns'] ?? 1);
-$tokenBudget = (int)$v('token_budget', $cfg['token_budget'] ?? 24000);
 $compactionThreshold = (int)$v('compaction_threshold', $cfg['compaction_threshold'] ?? 75);
 $maxOutputTokens = (int)$v('max_output_tokens', $cfg['max_output_tokens'] ?? 0);
 $writesEnabled = $v('ai_writes_enabled', $cfg['ai_writes_enabled'] ?? '0') === '1';
@@ -124,12 +123,8 @@ $showToolSteps = $v('show_tool_steps', $cfg['show_tool_steps'] ?? '0') === '1';
                     <input type="number" name="max_concurrent_turns" id="max_concurrent_turns" class="form-control" value="<?php echo (int)$maxConcurrentTurns; ?>" min="0" max="10" style="width:90px;" title="How many AI chats one user may have generating at the same time (across tabs/pages). Each in-flight chat holds a PHP worker for the whole generation, so a high number lets one user starve everyone else. 1 = one chat at a time (default); 0 = unlimited.">
                 </div>
                 <div>
-                    <label for="token_budget">Token budget</label>
-                    <input type="number" name="token_budget" id="token_budget" class="form-control" value="<?php echo (int)$tokenBudget; ?>" min="1000" step="1" style="width:120px;" title="Soft cap on the conversation context sent to the model. Auto-raised to the context window (num_ctx - 4096) when too small to hold the system prompt + history, so the AI keeps conversation context between turns.">
-                </div>
-                <div>
                     <label for="compaction_threshold">Compact at (%)</label>
-                    <input type="number" name="compaction_threshold" id="compaction_threshold" class="form-control" value="<?php echo (int)$compactionThreshold; ?>" min="50" max="95" step="5" style="width:90px;" title="When the conversation exceeds this % of the token budget, the AI compacts it (summarizes the oldest turns) to make room. Higher = keeps more raw history before compacting; lower = compacts earlier. Default 75.">
+                    <input type="number" name="compaction_threshold" id="compaction_threshold" class="form-control" value="<?php echo (int)$compactionThreshold; ?>" min="50" max="95" step="5" style="width:90px;" title="When the conversation exceeds this % of the context budget, the AI compacts it (summarizes the oldest turns) to make room. Higher = keeps more raw history before compacting; lower = compacts earlier. Default 75.">
                 </div>
                 <div>
                     <label for="num_ctx">Context window</label>
@@ -140,9 +135,6 @@ $showToolSteps = $v('show_tool_steps', $cfg['show_tool_steps'] ?? '0') === '1';
                     <input type="number" name="max_output_tokens" id="max_output_tokens" class="form-control" value="<?php echo (int)$maxOutputTokens; ?>" min="0" step="256" style="width:120px;" title="Hard cap on the model's reply length per turn (0 = no cap). Bounds runaway generation and saves tokens/time; raise it if a long answer gets cut off.">
                 </div>
             </div>
-            <p style="color:var(--color-muted);font-size:12px;margin-top:4px;">
-                Token budget is auto-raised to the context window (num_ctx &minus; 4096) when it is too small to hold the system prompt plus a little history &mdash; the system prompt alone (the chart of accounts plus every action the AI can take) is roughly 11K tokens, so a budget below that would drop all prior conversation each turn and the AI would &ldquo;lose context&rdquo;. Raising the context window (num_ctx) gives the AI more room.
-            </p>
 
             <div class="form-group">
                 <label><input type="checkbox" name="ai_writes_enabled" value="1" <?php echo $writesEnabled ? 'checked' : ''; ?>> Enable write actions (destructive — confirmation cards, Wave 3)</label>
